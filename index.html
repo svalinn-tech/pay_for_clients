@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Выплаты — Личный кабинет</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #2970FF;
+    --blue-dark: #14224A;
+    --green: #1FA971;
+    --green-dark: #0F2B20;
+    --text: #14142B;
+    --muted: #8A92A6;
+    --border: #ECEEF1;
+    --bg: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text);
+    background: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* decorative top loading bar, as in original */
+  .top-bar {
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, #ffffff 0%, #1a1a1a 50%, #ffffff 100%);
+  }
+
+  .wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .page-title {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .btn-blue {
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 24px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-blue:hover { background: #2160E0; }
+  .btn-blue:active { transform: scale(0.98); }
+
+  /* ── STAT CARDS ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    border-radius: 18px;
+    padding: 28px 32px;
+  }
+  .stat-card.available {
+    background: linear-gradient(135deg, #E9F0FF 0%, #F6FAFF 55%, #FFFFFF 100%);
+  }
+  .stat-card.earned {
+    background: linear-gradient(135deg, #E3FAEF 0%, #F4FFF9 55%, #FFFFFF 100%);
+  }
+  .stat-card.paid {
+    background: linear-gradient(135deg, #F4F5F7 0%, #FAFBFC 60%, #FFFFFF 100%);
+    border: 1px solid var(--border);
+  }
+  .stat-label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .stat-card.available .stat-label { color: var(--blue); }
+  .stat-card.earned .stat-label { color: var(--green); }
+  .stat-card.paid .stat-label { color: var(--text); }
+  .stat-value {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .stat-card.available .stat-value { color: var(--blue-dark); }
+  .stat-card.earned .stat-value { color: var(--green-dark); }
+  .stat-card.paid .stat-value { color: var(--text); }
+
+  /* ── REQUEST PAYOUT CARD ── */
+  .panels-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px;
+  }
+  .panel-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .panel-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  .field-label {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .field-input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.2s ease;
+  }
+  .field-input::placeholder { color: #B7BCC9; }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--blue);
+  }
+  .field-row { margin-bottom: 24px; }
+
+  .field-select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 44px 14px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238A92A6' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+  }
+  .field-select:focus {
+    outline: none;
+    border-color: var(--blue);
+  }
+  .field-select.placeholder { color: #B7BCC9; }
+
+  .panel-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* ── HISTORY CARD ── */
+  .history-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+  .history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .history-title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .table-head {
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr 1.5fr 1fr;
+    gap: 16px;
+    padding: 14px 32px;
+    background: #FAFBFC;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .table-head span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .table-head span:last-child { text-align: right; }
+
+  .table-empty {
+    padding: 64px 32px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .table-row {
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr 1.5fr 1fr;
+    gap: 16px;
+    padding: 22px 32px;
+    border-bottom: 1px solid var(--border);
+    align-items: center;
+  }
+  .table-row:last-child { border-bottom: none; }
+
+  .cell-date {
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .cell-user-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+  .cell-user-email {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .cell-sub-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .cell-sub-name:hover { text-decoration: underline; }
+  .cell-sub-expiry {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    display: block;
+  }
+  .cell-sub-expiry:hover { text-decoration: underline; color: var(--blue); }
+
+  .cell-amount {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: right;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .panels-grid { grid-template-columns: 1fr; }
+    .table-head { display: none; }
+    .table-row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 20px 24px;
+    }
+    .cell-amount { text-align: left; }
+    .page-title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<div class="wrap">
+
+  <!-- HEADER: title + new blue button, top right -->
+  <div class="page-header">
+    <h1 class="page-title">Выплаты</h1>
+    <button class="btn-blue" type="button">Оплатить тариф клиента</button>
+  </div>
+
+  <!-- STAT CARDS -->
+  <div class="stats-grid">
+    <div class="stat-card available">
+      <div class="stat-label">Доступно к выводу</div>
+      <div class="stat-value">50&nbsp;000&nbsp;₽</div>
+    </div>
+    <div class="stat-card earned">
+      <div class="stat-label">Всего заработано</div>
+      <div class="stat-value">0&nbsp;₽</div>
+    </div>
+    <div class="stat-card paid">
+      <div class="stat-label">Выплачено</div>
+      <div class="stat-value">0&nbsp;₽</div>
+    </div>
+  </div>
+
+  <!-- PAY CLIENT TARIFF PANEL -->
+  <div class="panels-grid">
+    <div class="panel">
+      <div class="panel-title">Оплатить тариф клиента</div>
+      <p class="panel-sub">Спишите средства с баланса в счёт оплаты тарифа вашего клиента.</p>
+
+      <div class="field-row">
+        <label class="field-label">Укажите почту пользователя</label>
+        <input class="field-input" type="email" placeholder="почта, того чей аккаунт оплачиваете">
+      </div>
+
+      <div class="field-row">
+        <label class="field-label">Выберите тариф</label>
+        <select class="field-select placeholder" onchange="this.classList.remove('placeholder')">
+          <option value="" disabled selected hidden>Выберите тариф</option>
+          <option value="standard">Стандартный — 4 990 ₽</option>
+          <option value="extended">Расширенный — 9 990 ₽</option>
+        </select>
+      </div>
+
+      <div class="panel-actions">
+        <button class="btn-blue" type="button">Оплатить тариф</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="history-card">
+    <div class="history-head">
+      <div class="history-title">История операций</div>
+    </div>
+    <div class="table-head">
+      <span>Дата списания</span>
+      <span>Пользователь</span>
+      <span>Подписка</span>
+      <span>Списано с баланса</span>
+    </div>
+
+    <div class="table-row">
+      <div class="cell-date">25.06.2026</div>
+      <div>
+        <div class="cell-user-name">Тестовый</div>
+        <div class="cell-user-email">mmm@mail.ru</div>
+      </div>
+      <div>
+        <a class="cell-sub-name" href="https://my.winwinbot.com/admin/user/users/182908/edit" target="_blank" rel="noopener">Standart_30</a>
+        <a class="cell-sub-expiry" href="https://my.winwinbot.com/admin/user/users/182908/edit" target="_blank" rel="noopener">До 06.07.2026 13:29</a>
+      </div>
+      <div class="cell-amount">4&nbsp;990&nbsp;₽</div>
+    </div>
+  </div>
+
+</div>
+
+
+</body>
+</html>
